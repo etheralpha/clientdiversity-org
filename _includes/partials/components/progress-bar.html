@@ -10,10 +10,6 @@
 	{%- if round -%}
 		{%- assign value = client.value | times: 100 | round: 0 -%}
 	{%- endif -%}
-	{%- assign accuracy = "no data" -%}
-	{%- if client.accuracy != "no data" -%}
-		{%- assign accuracy = client.accuracy | times: 100 | round: 1 | append: "%" -%}
-  {%- endif -%}
 
 
   {%- assign color = "success" -%}
@@ -41,9 +37,6 @@
 	          </div>
 	          <div class="d-flex justify-content-between mb-1 pb-1 border-bottom border-secondary">
 	          <span class="me-2">danger:</span><span>66-100%</span>
-	          </div>
-	          <div class="d-flex justify-content-between">
-	            <span class="me-2">accuracy:</span><span>{{accuracy}}</span>
 	          </div>
 	        </div>'>
       <div class="progress-bar position-absolute bg-{{color}}" role="progressbar" style="width: {{value}}%; height: 1.25rem;" aria-valuenow="{{value}}" aria-valuemin="0" aria-valuemax="100"></div>

@@ -12,25 +12,12 @@
           <div class="card-body d-flex flex-column p-4">
             <h3 class="p-2 mb-4">Consensus Clients</h3>
             <!-- Consensus Client Alerts -->
-              {%- assign blockprint = site.data.blockprint | last -%}
-              {%- include partials/components/alert.html data=blockprint.data type="consensus" -%}
               {%- assign migalabs = site.data.migalabs | last -%}
               {%- include partials/components/alert.html data=migalabs.data type="consensus" -%}
-              {%- assign rated = site.data.rated | last -%}
-              {%- include partials/components/alert.html data=rated.data type="consensus" -%}
-            <!-- Blockprint Data -->
-            {%- assign visibility = "d-none" -%}
-            {%- if site.default_consensus_source == "blockprint" -%}
-              {%- assign visibility = "" -%}
-            {%- endif -%}
-            <div class="{{visibility}} text-start flex-grow-1 blockprint consensus-data">
-              {%- assign blockprint = site.data.blockprint | last -%}
-              {%- include partials/components/progress-bar.html data=blockprint.data.distribution -%}
-              <div class="text-center small">
-                Data provided by <a href="https://blockprint.sigp.io/" target="_blank">Sigma Prime's Blockprint</a> — updated daily. <br>
-                Data may not be 100% accurate. (<a href="/methodology">Read more</a>)
-              </div>
-            </div>
+              {%- assign probelab = site.data.probelab | last -%}
+              {%- include partials/components/alert.html data=probelab.data type="consensus" -%}
+              {%- assign ethpandaops = site.data.ethpandaops | last -%}
+              {%- include partials/components/alert.html data=ethpandaops.data type="consensus" -%}
             <!-- Miga Labs Data -->
             {%- assign visibility = "d-none" -%}
             {%- if site.default_consensus_source == "migalabs" -%}
@@ -44,16 +31,29 @@
                 Data may not be 100% accurate. (<a href="/methodology">Read more</a>)
               </div>
             </div>
-            <!-- Rated Data -->
+            <!-- ProbeLab Data -->
             {%- assign visibility = "d-none" -%}
-            {%- if site.default_consensus_source == "rated" -%}
+            {%- if site.default_consensus_source == "probelab" -%}
               {%- assign visibility = "" -%}
             {%- endif -%}
-            <div class="{{visibility}} text-start flex-grow-1 rated consensus-data">
-              {%- assign rated = site.data.rated | last -%}
-              {%- include partials/components/progress-bar.html data=rated.data.distribution -%}
+            <div class="{{visibility}} text-start flex-grow-1 probelab consensus-data">
+              {%- assign probelab = site.data.probelab | last -%}
+              {%- include partials/components/progress-bar.html data=probelab.data.distribution -%}
               <div class="text-center small">
-                Data provided by <a href="https://rated.network" target="_blank">Rated.Network</a> — updated daily. <br>
+                Data provided by <a href="https://probelab.io/" target="_blank">ProbeLab</a> — updated daily. <br>
+                Data may not be 100% accurate. (<a href="/methodology">Read more</a>)
+              </div>
+            </div>
+            <!-- EthPandaOps Data -->
+            {%- assign visibility = "d-none" -%}
+            {%- if site.default_consensus_source == "ethpandaops" -%}
+              {%- assign visibility = "" -%}
+            {%- endif -%}
+            <div class="{{visibility}} text-start flex-grow-1 ethpandaops consensus-data">
+              {%- assign ethpandaops = site.data.ethpandaops | last -%}
+              {%- include partials/components/progress-bar.html data=ethpandaops.data.distribution -%}
+              <div class="text-center small">
+                Data provided by <a href="https://lab.ethpandaops.io/ethereum/clients?t=7d" target="_blank">EthPandaOps</a> — updated daily. <br>
                 Data may not be 100% accurate. (<a href="/methodology">Read more</a>)
               </div>
             </div>
@@ -65,28 +65,28 @@
                   <a href="/methodology" style="color: #055160;">(read more)</a>:
                 </div>
                 {%- assign checked = "" -%}
-                {%- if site.default_consensus_source == "blockprint" -%}
-                  {%- assign checked = "checked" -%}
-                {%- endif -%}
-                <!-- <div class="form-check form-check-inline">
-                  <input class="form-check-input" type="radio" name="datasourcesCC" id="dataSource1" value="blockprint"  onclick="setDataSource('blockprint', 'consensus');" {{checked}}>
-                  <label class="form-check-label" for="dataSource1">Sigma Prime's Blockprint</label>
-                </div> -->
-                {%- assign checked = "" -%}
                 {%- if site.default_consensus_source == "migalabs" -%}
                   {%- assign checked = "checked" -%}
                 {%- endif -%}
                 <div class="form-check form-check-inline">
-                  <input class="form-check-input" type="radio" name="datasourcesCC" id="dataSource2" value="migalabs"  onclick="setDataSource('migalabs', 'consensus');" {{checked}}>
-                  <label class="form-check-label" for="dataSource2">Miga Labs</label>
+                  <input class="form-check-input" type="radio" name="datasourcesCC" id="dataSource1" value="migalabs"  onclick="setDataSource('migalabs', 'consensus');" {{checked}}>
+                  <label class="form-check-label" for="dataSource1">Miga Labs</label>
                 </div>
                 {%- assign checked = "" -%}
-                {%- if site.default_consensus_source == "rated" -%}
+                {%- if site.default_consensus_source == "probelab" -%}
                   {%- assign checked = "checked" -%}
                 {%- endif -%}
                 <div class="form-check form-check-inline">
-                  <input class="form-check-input" type="radio" name="datasourcesCC" id="dataSource3" value="rated"  onclick="setDataSource('rated', 'consensus');" {{checked}}>
-                  <label class="form-check-label" for="dataSource3">Rated.Network</label>
+                  <input class="form-check-input" type="radio" name="datasourcesCC" id="dataSource2" value="probelab"  onclick="setDataSource('probelab', 'consensus');" {{checked}}>
+                  <label class="form-check-label" for="dataSource2">ProbeLab</label>
+                </div>
+                {%- assign checked = "" -%}
+                {%- if site.default_consensus_source == "ethpandaops" -%}
+                  {%- assign checked = "checked" -%}
+                {%- endif -%}
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="datasourcesCC" id="dataSource3" value="ethpandaops"  onclick="setDataSource('ethpandaops', 'consensus');" {{checked}}>
+                  <label class="form-check-label" for="dataSource3">EthPandaOps</label>
                 </div>
               </div>
             </div>
@@ -101,9 +101,10 @@
               <div class="d-none">
                 {%- assign ethernodes = site.data.ethernodes | last -%}
                 {%- include partials/components/alert.html data=ethernodes.data type="execution" -%}
+
+                {%- assign supermajority = site.data.supermajority | last -%}
+                {%- include partials/components/alert.html data=supermajority.data type="execution" -%}
               </div>
-              {%- assign supermajority = site.data.supermajority | last -%}
-              {%- include partials/components/alert.html data=supermajority.data type="execution" -%}
             <!-- Ethernodes Data -->
             {%- assign visibility = "d-none" -%}
             {%- if site.default_execution_source == "ethernodes" -%}
@@ -132,7 +133,7 @@
             <div class="{{visibility}} text-start flex-grow-1 supermajority execution-data">
               
               <!-- data issue warning -->
-              <div class="accordion" id="supermajorityDataIssue">
+              <div class="d-none accordion" id="supermajorityDataIssue">
                 <div class="accordion-item">
                   <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
@@ -142,7 +143,7 @@
                   <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#supermajorityDataIssue">
                     <div class="accordion-body">
                       <ul>
-                        <li>This data set is mostly comprised of mostly time-intensive manually-gathered data which requires reaching out to each entity. Most of this data hasn't been updated in over a year.</li>
+                        <li>This data set is mostly comprised of mostly time-intensive manually-gathered data which requires reaching out to each entity. Most of this data hasn't been updated in well over a year.</li>
                         <li>Lido curated operator set last updated for Q4 2025 data. This data set does not take into account consolidations so it skews results towards older data.</li>
                         <li>Coinbase data last updated for Q1 2025 data. This data set does not take into account consolidations so it skews results towards older data.</li>
                         <li>Graffiti data is updated on an ongoing basis, but accounts for a small portion of the data set.</li>
@@ -152,13 +153,20 @@
                 </div>
               </div>
 
-              {%- assign supermajority = site.data.supermajority | last -%}
-              {%- assign supermajority_coverage = supermajority.data.other.validators_percentage | times: 100 | round: 1 -%}
-              {%- include partials/components/progress-bar.html data=supermajority.data.distribution round=true -%}
-              <div class="text-center small">
-                Data provided by <a href="http://supermajority.info/" target="_blank">supermajority.info</a> — updated manually. <br>
-                Data may not be 100% accurate. (<a href="/methodology">Read more</a>) <br>
-                <p class="mt-2 mb-0 fw-bold">Based on {{supermajority_coverage}}% self-reported network coverage with the remaining assumed to be mostly Geth.</p>
+              <div class="">
+                <p>The <a href="http://supermajority.info/" target="_blank">Supermajority.info</a> data has been removed. This source is no longer being maintained and is out of date.</p>
+                <p>There are no reliable sources for validator execution client usage, if you know of any reach out to <a href="https://x.com/hanni_abu">hanniabu</a>. One current solution being explored is <a href="https://ethereum-magicians.org/t/eip-8359-beacon-block-reporting-field/29224" target="_blank">EIP-8359</a>.</p>
+              </div>
+
+              <div class="d-none">
+                {%- assign supermajority = site.data.supermajority | last -%}
+                {%- assign supermajority_coverage = supermajority.data.other.validators_percentage | times: 100 | round: 1 -%}
+                {%- include partials/components/progress-bar.html data=supermajority.data.distribution round=true -%}
+                <div class="text-center small">
+                  Data provided by <a href="http://supermajority.info/" target="_blank">supermajority.info</a> — updated manually. <br>
+                  Data may not be 100% accurate. (<a href="/methodology">Read more</a>) <br>
+                  <p class="mt-2 mb-0 fw-bold">Based on {{supermajority_coverage}}% self-reported network coverage with the remaining assumed to be mostly Geth.</p>
+                </div>
               </div>
             </div>
             <!-- Select Data Source -->
