@@ -23,6 +23,16 @@ To build the site use the following command
 bundle exec jekyll build
 ```
 
+To run scripts:
+
+1. Create virtual environment: `python3 -m venv venv/`
+1. Start python virtual environment: `. venv/bin/activate`
+1. Install dependencies: `pip install -r _scripts/requirements.txt`
+1. Run the script: `python _scripts/collect_data.py`
+1. Close virtual environment: `deactivate`
+1. Or run the last 4 steps in one command: `. venv/bin/activate && pip install -r _scripts/requirements.txt && python _scripts/collect_data.py && deactivate`
+
+
 
 Resources:
 

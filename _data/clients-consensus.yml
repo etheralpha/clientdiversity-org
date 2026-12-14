@@ -92,6 +92,16 @@
   # donate: funded # Supported by Offchain Labs
   donate: https://protocol-guild.readthedocs.io/en/latest/03-donate.html
   opensource: true
+- name: Silver
+  link: 
+  github: https://github.com/gattaca-com/silver
+  docs: 
+  chat: 
+  status: alpha
+  support: Linux
+  lang: Rust
+  donate: 
+  opensource: true
 - name: Teku
   link: https://consensys.net/knowledge-base/ethereum-2/teku/
   github: https://github.com/ConsenSys/teku
