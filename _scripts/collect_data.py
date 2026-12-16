@@ -306,7 +306,7 @@ def get_probelab_marketshare_data():
     print_data("fetch", response)
     return response
   else:
-    url = 'https://ethpandaops.io/ethereum/mainnet/charts/agent-types-avg/fullscreen/?chart_type=pie&max_agents=6'
+    url = 'https://probelab.io/ethereum/mainnet/charts/agent-types-avg/fullscreen/?chart_type=pie&max_agents=6'
     payload = {}
     headers = {
       'HX-Request': 'true'
